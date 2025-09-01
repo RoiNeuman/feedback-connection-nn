@@ -1,0 +1,63 @@
+[project]
+name = "feedback-connection-nn"
+version = "0.1.0"
+description = "Neural network with feedback connections."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "click>=8.2.1",
+    "flake8-bugbear>=24.12.12",
+    "flake8-pyproject>=1.2.3",
+    "huggingface-hub>=0.34.4",
+    "lightning[extra]>=2.5.3",
+    "matplotlib>=3.10.5",
+    "pydantic>=2.11.7",
+    "scikit-learn>=1.7.1",
+    "seaborn>=0.13.2",
+    "torch>=2.8.0",
+    "torchvision>=0.23.0",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.1.0",
+    "flake8>=7.2.0",
+    "flake8-bugbear>=24.12.12",
+    "isort>=6.0.1",
+    "mypy>=1.16.0",
+    "pandas-stubs>=2.3.0.250703",
+    "pytest>=8.4.0",
+    "types-seaborn>=0.13.2.20250809",
+]
+
+[project.scripts]
+fc-nn = "fc_nn.__main__:cli"
+
+[tool.uv]
+package = true
+
+[tool.setuptools.packages.find]
+where = ["."] # Search in the current directory
+include = ["fc_nn*"] # Include the fc_nn package
+exclude = ["lightning_logs*", "tests*", "docs*"]
+
+[tool.isort]
+profile = "black"
+
+[tool.black]
+skip-string-normalization = true
+line-length = 100
+
+[tool.flake8]
+max-line-length = 100
+exclude = [
+    ".git",
+    "__pycache__",
+    "build",
+    "dist",
+    ".venv",
+    "lightning_logs",
+    ".vscode",
+    ".mypy_cache"
+]
+extend-immutable-calls = ["Depends", "Query", "Path"]
